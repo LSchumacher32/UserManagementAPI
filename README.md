@@ -1,69 +1,69 @@
-﻿# UserManagementAPI
+# UserManagementAPI
 
-Eine ASP.NET Core Web API zur Verwaltung von Benutzern.
-Das Projekt entstand als Übungsaufgabe für das fiktive Unternehmen
+An ASP.NET Core Web API for managing users.
+The project was created as a practice exercise for the fictional company
 TechHive Solutions.
 
-Die API verwendet Controller und stellt CRUD-Endpunkte bereit.
-Die Endpunkte können über Swagger UI aufgerufen und getestet werden.
+The API uses controllers and provides CRUD endpoints.
+The endpoints can be called and tested via Swagger UI.
 
-## Funktionen
+## Features
 
-- Alle Benutzer abrufen
-- Einzelne Benutzer anhand ihrer ID abrufen
-- Benutzer anlegen
-- Benutzerdaten aktualisieren
-- Benutzer löschen
-- Eingaben über Data Annotations validieren
-- Unerwartete Ausnahmen zentral behandeln
-- Allgemeine Fehlerantworten im ProblemDetails-Format ausgeben
+- Retrieve all users
+- Retrieve a single user by ID
+- Create users
+- Update user data
+- Delete users
+- Validate input using Data Annotations
+- Handle unexpected exceptions centrally
+- Return general error responses in ProblemDetails format
 
-## Verwendete Technologien
+## Technologies Used
 
-- C# und ASP.NET Core
-- Controller-basierte Web API
-- Swashbuckle.AspNetCore für Swagger UI
-- Data Annotations zur Eingabevalidierung
-- Exception-Handler-Middleware und ProblemDetails
+- C# and ASP.NET Core
+- Controller-based Web API
+- Swashbuckle.AspNetCore for Swagger UI
+- Data Annotations for input validation
+- Exception handler middleware and ProblemDetails
 
-Das Zielframework und die Paketversionen sind in der Projektdatei
-UserManagementAPI.csproj hinterlegt.
+The target framework and package versions are defined in the project file
+UserManagementAPI.csproj.
 
-## Projektaufbau
+## Project Structure
 
-Wesentliche Dateien:
+Key files:
 
-- Program.cs: Registrierung der Dienste und Konfiguration der Middleware
-- Controllers/UserController.cs: CRUD-Endpunkte
-- Models/User.cs: Benutzermodell und Validierungsregeln
-- docs/TESTS.md: Testfälle und dokumentierte Ergebnisse
+- Program.cs: Service registration and middleware configuration
+- Controllers/UserController.cs: CRUD endpoints
+- Models/User.cs: User model and validation rules
+- docs/TESTS.md: Test cases and documented results
 
-## Lokal starten
+## Running Locally
 
-1. Repository klonen.
-2. Die Solution oder UserManagementAPI.csproj in Visual Studio öffnen.
-3. Sicherstellen, dass das zum Zielframework passende .NET SDK installiert ist.
-4. NuGet-Pakete wiederherstellen und das Projekt erstellen.
-5. Das Projekt mit dem HTTPS-Startprofil in der Entwicklungsumgebung starten.
-6. Die Swagger-Oberfläche öffnen:
+1. Clone the repository.
+2. Open the solution or UserManagementAPI.csproj in Visual Studio.
+3. Make sure the .NET SDK matching the target framework is installed.
+4. Restore the NuGet packages and build the project.
+5. Start the project with the HTTPS launch profile in the development environment.
+6. Open the Swagger interface:
 
-   https://localhost:<Port>/swagger
+   https://localhost:<port>/swagger
 
-Den verwendeten Port findest du in Properties/launchSettings.json
-beziehungsweise in der Startausgabe.
+You can find the port in Properties/launchSettings.json
+or in the startup output.
 
-Swagger UI ist im aktuellen Aufbau nur in der Development-Umgebung aktiviert.
+In the current setup, Swagger UI is enabled only in the Development environment.
 
-## Datenmodell
+## Data Model
 
-| Eigenschaft | Typ | Bedeutung |
+| Property | Type | Description |
 |---|---|---|
-| Id | int | Von der API vergebene Kennung |
-| FirstName | string | Vorname, Pflichtfeld |
-| LastName | string | Nachname, Pflichtfeld |
-| Email | string | Pflichtfeld mit E-Mail-Formatprüfung |
+| Id | int | Identifier assigned by the API |
+| FirstName | string | First name, required |
+| LastName | string | Last name, required |
+| Email | string | Required, with email format validation |
 
-Beispiel für POST und PUT:
+Example for POST and PUT:
 
 ```json
 {
@@ -73,63 +73,63 @@ Beispiel für POST und PUT:
 }
 ```
 
-Eine ID muss im Request-Body nicht angegeben werden.
-POST vergibt sie automatisch. PUT verwendet die ID aus der URL.
+An ID does not need to be provided in the request body.
+POST assigns it automatically. PUT uses the ID from the URL.
 
-## Endpunkte
+## Endpoints
 
-| Methode | Route | Beschreibung | Vorgesehene Statuscodes |
+| Method | Route | Description | Intended Status Codes |
 |---|---|---|---|
-| GET | /api/users | Alle Benutzer abrufen | 200 |
-| GET | /api/users/{id} | Benutzer anhand der ID abrufen | 200, 404 |
-| POST | /api/users | Benutzer anlegen | 201, 400 |
-| PUT | /api/users/{id} | Benutzer aktualisieren | 200, 400, 404 |
-| DELETE | /api/users/{id} | Benutzer löschen | 204, 404 |
+| GET | /api/users | Retrieve all users | 200 |
+| GET | /api/users/{id} | Retrieve a user by ID | 200, 404 |
+| POST | /api/users | Create a user | 201, 400 |
+| PUT | /api/users/{id} | Update a user | 200, 400, 404 |
+| DELETE | /api/users/{id} | Delete a user | 204, 404 |
 
-Die Routenparameter für einzelne Benutzer sind auf Ganzzahlen beschränkt.
+Route parameters for individual users are restricted to integers.
 
-## Validierung
+## Validation
 
-Die Validierung erfolgt am User-Modell:
+Validation is performed on the User model:
 
-- Required für Vorname, Nachname und E-Mail
-- EmailAddress für die E-Mail-Adresse
+- Required for first name, last name, and email
+- EmailAddress for the email address
 
-Der Controller verwendet das Attribut ApiController.
-Ungültige Modelldaten führen automatisch zu einer Antwort mit
-400 Bad Request und feldbezogenen Fehlermeldungen.
+The controller uses the ApiController attribute.
+Invalid model data automatically results in a
+400 Bad Request response with field-specific error messages.
 
-Die E-Mail-Formatprüfung bestätigt nicht, dass eine Adresse tatsächlich existiert.
+The email format check does not confirm that an address actually exists.
 
-## Zentrale Fehlerbehandlung
+## Central Error Handling
 
-Unerwartete Ausnahmen werden durch UseExceptionHandler zentral behandelt.
-AddProblemDetails stellt strukturierte Fehlerantworten bereit.
+Unexpected exceptions are handled centrally via UseExceptionHandler.
+AddProblemDetails provides structured error responses.
 
-Für Statuscode 500 werden ein allgemeiner Titel und eine allgemeine
-Fehlermeldung ausgegeben. Interne Exception-Nachrichten und Stacktraces
-werden nicht in diese Antwort übernommen.
+For status code 500, a generic title and a generic
+error message are returned. Internal exception messages and stack traces
+are not included in this response.
 
-Erwartete Fälle wie nicht vorhandene Benutzer werden weiterhin
-direkt im Controller behandelt.
+Expected cases such as non-existent users are still handled
+directly in the controller.
 
-## Tests
+## Testing
 
-Die manuellen Tests erfolgen über Swagger UI.
+Manual tests are performed via Swagger UI.
 
-Testfälle, Erwartungen und bisher bestätigte Ergebnisse stehen in
+Test cases, expectations, and results confirmed so far are documented in
 [docs/TESTS.md](docs/TESTS.md).
 
-## Grenzen des aktuellen Stands
+## Current Limitations
 
-- Benutzer werden ausschließlich in einer statischen In-Memory-Liste gespeichert.
-- Nach einem Neustart gehen sämtliche Benutzerdaten verloren.
-- Der ID-Zähler beginnt nach einem Neustart erneut bei 1.
-- Liste und ID-Zähler sind nicht für parallele Schreibzugriffe abgesichert.
-- Es gibt keine Datenbank.
-- Es gibt keine Authentifizierung oder Autorisierung.
-- Doppelte E-Mail-Adressen werden nicht verhindert.
-- Automatisierte Tests sind noch nicht vorhanden.
+- Users are stored exclusively in a static in-memory list.
+- All user data is lost after a restart.
+- The ID counter starts again at 1 after a restart.
+- The list and ID counter are not protected against concurrent write access.
+- There is no database.
+- There is no authentication or authorization.
+- Duplicate email addresses are not prevented.
+- Automated tests do not exist yet.
 
-Das Projekt ist eine Lernanwendung und nicht für den produktiven
-Umgang mit personenbezogenen Daten vorgesehen.
+This project is a learning application and is not intended for
+production handling of personal data.
